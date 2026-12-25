@@ -28,7 +28,7 @@ This is a web-based tool for generating and exporting 100x100 map tiles from hig
 ### Key Features
 
 - **Web-based, No Installation:** Download and open the HTML file in your browser.
-- **Area Selection:** Draw a rectangle on the map to select your area of interest.
+- **Area Selection:** Draw one or more rectangles on the map to select your areas of interest. Several areas are downloaded one after another with the same provider, map type and zoom range. Each area can be skipped, and Cancel stops the whole queue. Without a linked SD card you get one ZIP per area. Terrain uses only the selected area.
 - **Editing Tools:** Edit or clear the selected area easily.
 - **Measurement Tool:** Click "📏 Measure", then click the map to add numbered points. Every segment shows its length; once there are two or more segments, the last one also shows the total (Σ). Drag a point to move it. Right-click a point to remove it, right-click the map to clear all points, and right-click again (or press Esc) to turn the ruler off. Distances follow the area unit selected at the top left (km² or ha → km/m, mi² or acre → mi/ft).
 - **Full Screen Mode:** Expand the map for easier area selection.
@@ -159,8 +159,8 @@ So **Mapterhorn is roughly twice as accurate as SRTM** on bare ground and is the
 	- Use the search box to locate your field, or pan/zoom manually. Optional zoom-lock feature.
 
 8. **Select Area of Interest**
-	- Draw a rectangle on the map to define the area for tile download.
-	- Right-mouse click deletes the rectangle drawn. Second right-mouse click disengages the drawing tool.
+	- Draw a rectangle on the map to define the area for tile download. Draw more rectangles to queue several areas; click one (or its row under "Areas") to select it.
+	- Right-mouse click on a rectangle deletes it. A right-click outside the rectangles disengages the drawing tool.
 
 	<img width="1364" height="768" alt="image" src="https://github.com/user-attachments/assets/7e9fd1f6-2f49-4fc1-85fc-4c82db1c14c4" />
 
