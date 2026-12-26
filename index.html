@@ -323,7 +323,7 @@
             </div>
             <div>
                 <div class="label">Max Zoom</div>
-                <select id="maxZoom" onchange="triggerUpdate(); saveSettings();"></select>
+                <select id="maxZoom" onchange="limitMinZoom(); triggerUpdate(); saveSettings();"></select>
             </div>
         </div>
         <div id="hintMapTiles" style="font-size:10px; color:#666; margin:-2px 0 2px; font-style:italic;">Hint: Each extra zoom level ≈ 4× more tiles. Keep the area small or lower max zoom (when large area selected) to avoid long syncs and rate limits.</div>
@@ -478,6 +478,7 @@
             if(s.projectName) projectName.value = s.projectName;
             if(s.minZoom) minZoom.value = s.minZoom;
             if(s.maxZoom) maxZoom.value = s.maxZoom;
+            limitMinZoom();
             if(s.mapCenter) map.setView([s.mapCenter.lat, s.mapCenter.lng], s.mapZoom || 12);
             switchMapLayer();
             updateExportPreview();
@@ -528,6 +529,7 @@
             projectName.value = 'MyLocalField';
             minZoom.value = '8';
             maxZoom.value = '14';
+            limitMinZoom();
             map.setView([42.6977, 23.3219], 12);
             switchMapLayer();
             updateExportPreview();
@@ -742,6 +744,13 @@
             }
             minZSelect.value = Math.min(prevMin, maxZ);
             maxZSelect.value = Math.min(prevMax, maxZ);
+            limitMinZoom();
+        }
+        /* Min zoom cannot be above max zoom: those choices are greyed out, and a lower max zoom takes min zoom down with it. */
+        function limitMinZoom() {
+            const maxZ = parseInt(maxZSelect.value);
+            [...minZSelect.options].forEach(o => { o.disabled = parseInt(o.value) > maxZ; });
+            if (parseInt(minZSelect.value) > maxZ) minZSelect.value = maxZ;
         }
         rebuildZoomSelectors(20);
 
@@ -1285,6 +1294,7 @@
             document.getElementById('provider').value = cfg.provider;
             syncMapOptions(); /* rebuilds the map type and zoom lists for this provider */
             ['mapType', 'minZoom', 'maxZoom'].forEach(key => { document.getElementById(AREA_CONTROLS[key]).value = cfg[key]; });
+            limitMinZoom();
             switchMapLayer();
             updateExportPreview();
         }
