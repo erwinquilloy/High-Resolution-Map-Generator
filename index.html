@@ -2258,8 +2258,10 @@
                 }
                 return;
             }
-            // If MapTiler is selected but no API key is entered, block sync and prompt for the key
-            if (getAreas().some(a => a.cfg.provider === 'MAPTILER') && !getMaptilerKey()) {
+            // If an area uses MapTiler but no API key is entered, block sync, select that area and prompt for the key
+            const maptilerArea = [layer, ...getAreas()].find(a => a.cfg.provider === 'MAPTILER');
+            if (maptilerArea && !getMaptilerKey()) {
+                setActiveArea(maptilerArea);
                 if (status) {
                     status.textContent = 'Error: Please enter your MapTiler API key.';
                     status.style.color = '#ff5252';
