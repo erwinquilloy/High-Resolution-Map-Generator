@@ -152,7 +152,7 @@ So **Mapterhorn is roughly twice as accurate as SRTM** on bare ground and is the
 	- For **Terrain**, use the **Provider** picker to choose the elevation source — **Mapterhorn** (default) or **Mapzen (NASA) SRTM** — and the **Output Format** picker to choose **.TER (INAV Terrain)** (default) or **.DAT (ArduPilot, 30m)**. The map is automatically set to OSM (map tiles are not exported — only elevation data).
 
 6. **Set Zoom Levels**
-	- Adjust the minimum and maximum zoom levels for the tiles exported. Range 1-20.
+	- Adjust the minimum and maximum zoom levels for the tiles exported. Range 1-20. The minimum cannot be higher than the maximum.
 	- Not applicable for Terrain — files use a fixed ~30 m grid (SRTM has real 30 m data only between 60°N and 56°S).
 
 7. **Find Your Flying Field**
